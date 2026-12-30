@@ -1,0 +1,19 @@
+src/composables/useChartTheme.ts
+  s_3b3f3cd03bd8a5::t_9282689d75ffc2 13-57,59-66,70,72-76,96-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8a9863068d64507cad7d7eeef6b63d6061663c73",
+  "prompts": {},
+  "sessions": {
+    "s_3b3f3cd03bd8a5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7afaf85f-06f0-40a5-a548-ca2038be94e2",
+        "model": "headless"
+      },
+      "human_author": "Julien Landuré <julien.landure@gmail.com>"
+    }
+  }
+}
