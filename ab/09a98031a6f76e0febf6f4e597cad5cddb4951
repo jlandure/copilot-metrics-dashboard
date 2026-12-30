@@ -1,0 +1,128 @@
+src/components/charts/FeatureDoughnutChart.vue
+  s_b9974d5493d45e::t_eaa1f445cd504e 6-8
+  s_b9974d5493d45e::t_1b98317df8959b 30,37-57,60
+src/components/FileUpload.vue
+  s_3b3f3cd03bd8a5::t_79bb0636c605c6 416-418,424
+src/router/index.ts
+  s_3b3f3cd03bd8a5::t_7cf242de61f75d 18-21
+  s_3b3f3cd03bd8a5::t_4b236c273dce8e 17
+index.html
+  s_b9974d5493d45e::t_453474fdbd0873 7-24
+src/types/copilot.ts
+  s_3b3f3cd03bd8a5::t_3386bbff93757a 274-306
+src/components/charts/AdoptionPhaseChart.vue
+  s_b9974d5493d45e::t_8284c3dfa7be35 64-87,92-103,105-115,118
+  s_b9974d5493d45e::t_72f7b006c272cc 15-17
+src/components/charts/LanguageBarChart.vue
+  s_b9974d5493d45e::t_b495d57aa66619 14-16
+  s_b9974d5493d45e::t_762ff52c2724b2 53-61,63-72,75
+AGENTS.md
+  s_b9974d5493d45e::t_b7e9daffddad45 41
+  s_3b3f3cd03bd8a5::t_fa8da8faaf9098 58
+  s_b9974d5493d45e::t_0751c91ef0db3c 46-47
+  s_b9974d5493d45e::t_7ed5712506a638 105
+  s_b9974d5493d45e::t_7d9e67e1b0c3b4 262
+  s_3b3f3cd03bd8a5::t_4f59e89e559e85 37-38
+src/views/BillingUsageView.vue
+  s_3b3f3cd03bd8a5::t_6d666f1a6bc853 587-589,594
+src/App.vue
+  s_b9974d5493d45e::t_17b7f5f4c25d1b 25
+  s_b9974d5493d45e::t_cb663bbff68460 3
+README.md
+  s_3b3f3cd03bd8a5::t_95f966183ca82e 20
+  s_3b3f3cd03bd8a5::t_20d22dd62e512c 127
+  s_b9974d5493d45e::t_e06390dc5c22a9 21
+  s_3b3f3cd03bd8a5::t_cb2cdd4e79edd7 109-110
+  s_b9974d5493d45e::t_e3361dffd44e82 212,215
+src/constants/customizations.ts
+  s_3b3f3cd03bd8a5::t_d895e7c0c76dde 1-37
+src/composables/useColorScheme.ts
+  s_b9974d5493d45e::t_5c2ee1142d588f 1-119
+src/composables/useChartTheme.ts
+  s_b9974d5493d45e::t_c834d614ca5040 38-49
+  s_b9974d5493d45e::t_767b86633a9084 1-37
+src/components/charts/IdeBarChart.vue
+  s_b9974d5493d45e::t_9c05f2b469e8f3 44-59,61-70,73
+  s_b9974d5493d45e::t_15d89743fc0975 14-16
+src/main.ts
+  s_b9974d5493d45e::t_a26284aee1e267 10-12
+src/composables/useCopilotMetrics.ts
+  s_3b3f3cd03bd8a5::t_356099d34a6e3b 684-765
+  s_3b3f3cd03bd8a5::t_03911bdfe53015 484-488
+  s_3b3f3cd03bd8a5::t_9bee5b19704c7c 12,14-15
+  s_3b3f3cd03bd8a5::t_a14a6db5efa8f5 506-507
+src/components/ThemeToggle.vue
+  s_b9974d5493d45e::t_5d9df3e0e8adc8 1-58
+src/assets/main.css
+  s_3b3f3cd03bd8a5::t_16c255e9494cd1 27-28
+  s_3b3f3cd03bd8a5::t_0b09101cf43358 238
+  s_b9974d5493d45e::t_29e9725d401e23 277-280
+  s_b9974d5493d45e::t_7c95a11812f72e 1,3-26,29-69,71-85,88,92-111,113-142,144-173,175-205,207-237,239-250
+  s_3b3f3cd03bd8a5::t_30196b8d4add99 112
+  s_b9974d5493d45e::t_950dac864ab8e2 327,332
+  s_3b3f3cd03bd8a5::t_4e05f8da05c05a 774-784
+  s_3b3f3cd03bd8a5::t_acd5b9e9b52901 206
+  s_3b3f3cd03bd8a5::t_d4d1f2f74a6bb0 174
+  s_b9974d5493d45e::t_60ad08c4b374a5 522
+  s_b9974d5493d45e::t_c2a3bea5a469b1 627,633,636
+  s_3b3f3cd03bd8a5::t_755796ee8f975a 798-800,804
+  s_b9974d5493d45e::t_1acc6c35b0c131 550
+  s_3b3f3cd03bd8a5::t_44b6c811d20b36 143
+  s_b9974d5493d45e::t_6f6b2ca0ec8d59 584,593-594,598-599,604-605,609-610
+  s_b9974d5493d45e::t_4fe75a4f7893ab 265-276,281-310
+  s_3b3f3cd03bd8a5::t_e60c072f099b24 70
+src/views/CustomizationDetailView.vue
+  s_3b3f3cd03bd8a5::t_21f8d33d6c2abf 495
+  s_3b3f3cd03bd8a5::t_a09d80740b819f 166-167
+  s_3b3f3cd03bd8a5::t_61ebcfc91bd813 1,3-35,39-165,168-171,176-494,496-600,604-609,611-746
+  s_3b3f3cd03bd8a5::t_1ef9ae0f3e5d0a 172-175
+  s_3b3f3cd03bd8a5::t_24c954b84315e5 601-603,610
+  s_3b3f3cd03bd8a5::t_71c0754bbda015 36-38
+  s_3b3f3cd03bd8a5::t_9238500e3cc4c9 2
+src/components/customizations/CustomizationsPanel.vue
+  s_3b3f3cd03bd8a5::t_d4d19a2d96a98b 842-844,848,852,856-857
+  s_3b3f3cd03bd8a5::t_2d35e4e65e9e81 246-247
+  s_3b3f3cd03bd8a5::t_479eb72de28994 3,5-9
+  s_3b3f3cd03bd8a5::t_bdf06ca7d37908 841,845-847,849-851,853-855
+  s_3b3f3cd03bd8a5::t_27dd8e4aa579a4 316-322
+  s_3b3f3cd03bd8a5::t_43adefee0972f7 251
+  s_3b3f3cd03bd8a5::t_f79deca405e53b 430-436
+  s_3b3f3cd03bd8a5::t_e57a35a3a33779 573-577
+  s_3b3f3cd03bd8a5::t_df81ec44653890 27-28
+src/components/charts/UsageLineChart.vue
+  s_b9974d5493d45e::t_20666f0f2dc9e2 16-18
+  s_b9974d5493d45e::t_3309729a0402bf 164,172-173,178,182-183,188-189,192,201,203
+src/components/charts/LocProductivityChart.vue
+  s_b9974d5493d45e::t_76e7ab8c9e5759 145-146
+  s_b9974d5493d45e::t_28ad52710d530f 17-19
+  s_b9974d5493d45e::t_2a9b6c1b3d2a82 87-89,96-97,103,117-118,123-124,126,133,138
+src/components/aiusage/AiUsageTrendChart.vue
+  s_b9974d5493d45e::t_0ce6ff95de590f 129-130
+  s_b9974d5493d45e::t_8f697d42478e78 86-88,96-97,104,113-114,117,119
+  s_b9974d5493d45e::t_063e2371dc982f 16-18
+  s_b9974d5493d45e::t_e6419196b01afc 73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ab09a98031a6f76e0febf6f4e597cad5cddb4951",
+  "prompts": {},
+  "sessions": {
+    "s_3b3f3cd03bd8a5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7afaf85f-06f0-40a5-a548-ca2038be94e2",
+        "model": "headless"
+      },
+      "human_author": "Julien Landuré <julien.landure@gmail.com>"
+    },
+    "s_b9974d5493d45e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "82d614dd-7047-4826-b2ed-41082e6ef2a7",
+        "model": "headless"
+      },
+      "human_author": "Julien Landuré <julien.landure@gmail.com>"
+    }
+  }
+}
