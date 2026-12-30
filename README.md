@@ -17,7 +17,8 @@
 - **IDE / Feature / Language** — Usage breakdowns by IDE, feature, and language
 - **Billing Usage Page** — Optional live pull from the GitHub Billing API (`/billing`)
 - **Data Import** — Load NDJSON files exported from GitHub
-- **Customizations** — Browse skills, MCP servers, agents, plugins, and slash commands. Turn on **Show Copilot defaults** to reveal known built-ins ([sources and classification rules](COPILOT_DEFAULT.md)).
+- **Customizations** — Browse skills, MCP servers, agents, plugins, and slash commands. Open a name to see the users and their usage. Turn on **Show Copilot defaults** to reveal known built-ins ([sources and classification rules](COPILOT_DEFAULT.md)).
+- **Light / dark theme** — Follows the system preference, with a header toggle next to the GitHub link.
 
 ## Preview
 
@@ -105,6 +106,8 @@ copilot-metrics-dashboard/
 │   │   │   ├── LanguageBarChart.vue
 │   │   │   ├── LocProductivityChart.vue   # LOC suggested vs added
 │   │   │   └── UsageLineChart.vue         # Users / interactions / credits modes
+│   │   ├── customizations/
+│   │   │   └── CustomizationsPanel.vue
 │   │   ├── FileUpload.vue
 │   │   ├── StatsCards.vue
 │   │   └── UsersTable.vue
@@ -121,6 +124,7 @@ copilot-metrics-dashboard/
 │   │   └── premium.ts
 │   ├── views/
 │   │   ├── BillingUsageView.vue           # /billing
+│   │   ├── CustomizationDetailView.vue    # /customization/:kind?name=
 │   │   ├── DashboardView.vue
 │   │   └── UserDetailView.vue
 │   ├── router/
@@ -205,9 +209,10 @@ Since the usage-based pricing model (active June 1 2026), GitHub bills Copilot i
 
 ## Theme
 
-The interface uses a GitHub-inspired dark theme with:
+The interface uses a GitHub-inspired light and dark theme with:
 
 - GitHub color palette (blue, green, orange, red)
+- System preference by default, plus a header toggle next to GitHub
 - Responsive design
 - Subtle animations
 - Custom SVG icons

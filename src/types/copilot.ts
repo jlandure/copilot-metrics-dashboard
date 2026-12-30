@@ -271,3 +271,36 @@ export interface CustomizationCatalog {
   bucketInteractions: number
   bucketUserCount: number
 }
+
+/** One day of activity for a named customization. */
+export interface CustomizationDailyUsage {
+  day: string
+  interactions: number
+  users: number
+}
+
+/** Per-user usage of one named customization. */
+export interface CustomizationUserUsage {
+  user_login: string
+  interactions: number
+  activeDays: number
+  firstActiveDay: string
+  lastActiveDay: string
+  /** Share of this item's interactions, 0–100. */
+  share: number
+  daily: { day: string; interactions: number }[]
+}
+
+/** Drill-down for one skill, MCP server, agent, plugin, or slash command. */
+export interface CustomizationDetail {
+  kind: CustomizationKind
+  name: string
+  bucket: boolean
+  interactions: number
+  users: number
+  activeDays: number
+  firstActiveDay: string
+  lastActiveDay: string
+  userUsage: CustomizationUserUsage[]
+  daily: CustomizationDailyUsage[]
+}

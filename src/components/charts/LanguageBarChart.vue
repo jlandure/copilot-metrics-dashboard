@@ -11,6 +11,9 @@ import {
 } from 'chart.js'
 import { Bar } from 'vue-chartjs'
 import type { LanguageMetrics } from '@/types/copilot'
+import { chartTooltipTheme, useChartTheme } from '@/composables/useChartTheme'
+
+const chartTheme = useChartTheme()
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
 
@@ -47,34 +50,29 @@ const chartData = computed(() => ({
   ]
 }))
 
-const chartOptions = {
-  indexAxis: 'y' as const,
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: { display: false },
-    tooltip: {
-      backgroundColor: '#161b22',
-      borderColor: '#30363d',
-      borderWidth: 1,
-      titleColor: '#e6edf3',
-      bodyColor: '#8b949e',
-      padding: 12,
-      cornerRadius: 8
-    }
-  },
-  scales: {
-    x: {
-      grid: { color: 'rgba(48, 54, 61, 0.5)' },
-      ticks: { color: '#8b949e' },
-      beginAtZero: true
+const chartOptions = computed(() => {
+  const theme = chartTheme.value
+  return {
+    indexAxis: 'y' as const,
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: chartTooltipTheme(theme)
     },
-    y: {
-      grid: { display: false },
-      ticks: { color: '#8b949e' }
+    scales: {
+      x: {
+        grid: { color: theme.grid },
+        ticks: { color: theme.muted },
+        beginAtZero: true
+      },
+      y: {
+        grid: { display: false },
+        ticks: { color: theme.muted }
+      }
     }
   }
-}
+})
 </script>
 
 <template>

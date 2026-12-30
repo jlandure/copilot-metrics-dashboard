@@ -4,6 +4,24 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var stored = null;
+        try {
+          stored = localStorage.getItem('color-scheme');
+        } catch (e) {}
+        if (stored === 'light' || stored === 'dark') {
+          meta.content = stored;
+        }
+        var dark =
+          meta.content === 'dark' ||
+          (meta.content !== 'light' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark-mode', dark);
+      })();
+    </script>
     <title>Copilot Metrics Dashboard</title>
   </head>
   <body>

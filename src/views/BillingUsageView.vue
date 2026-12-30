@@ -584,12 +584,13 @@ function onSubmit() {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  color: var(--color-accent-blue);
-  text-decoration: none;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
   font-weight: 500;
 }
 
 .info-link:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 </style>

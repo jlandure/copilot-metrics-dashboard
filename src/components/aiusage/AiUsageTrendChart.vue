@@ -13,6 +13,9 @@ import {
 import type { TooltipItem } from 'chart.js'
 import { Line } from 'vue-chartjs'
 import { useAiCreditsEstimate } from '@/composables/useAiCreditsEstimate'
+import { chartTooltipTheme, useChartTheme } from '@/composables/useChartTheme'
+
+const chartTheme = useChartTheme()
 
 ChartJS.register(
   CategoryScale,
@@ -67,7 +70,7 @@ const chartData = computed(() => ({
     return {
       label: isOther ? 'All other' : s.label,
       data: s.data,
-      borderColor: isOther ? '#8b949e' : PALETTE[i % PALETTE.length],
+      borderColor: isOther ? chartTheme.value.muted : PALETTE[i % PALETTE.length],
       backgroundColor: 'transparent',
       borderDash: isOther ? [4, 4] : [],
       borderWidth: 2,
@@ -80,7 +83,9 @@ const chartData = computed(() => ({
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 
-const chartOptions = computed(() => ({
+const chartOptions = computed(() => {
+  const theme = chartTheme.value
+  return {
   responsive: true,
   maintainAspectRatio: false,
   plugins: {
@@ -88,21 +93,15 @@ const chartOptions = computed(() => ({
       position: 'top' as const,
       align: 'start' as const,
       labels: {
-        color: '#8b949e',
-        font: { family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" },
+        color: theme.muted,
+        font: { family: theme.fontFamily },
         usePointStyle: true,
         boxWidth: 8,
         padding: 16
       }
     },
     tooltip: {
-      backgroundColor: '#161b22',
-      borderColor: '#30363d',
-      borderWidth: 1,
-      titleColor: '#e6edf3',
-      bodyColor: '#8b949e',
-      padding: 12,
-      cornerRadius: 8,
+      ...chartTooltipTheme(theme),
       callbacks: {
         label: (ctx: TooltipItem<'line'>) =>
           `${ctx.dataset.label ?? ''}: ${usd.format(ctx.parsed.y ?? 0)}`
@@ -111,13 +110,13 @@ const chartOptions = computed(() => ({
   },
   scales: {
     x: {
-      grid: { color: 'rgba(48, 54, 61, 0.5)' },
-      ticks: { color: '#8b949e' }
+      grid: { color: theme.grid },
+      ticks: { color: theme.muted }
     },
     y: {
-      grid: { color: 'rgba(48, 54, 61, 0.5)' },
+      grid: { color: theme.grid },
       ticks: {
-        color: '#8b949e',
+        color: theme.muted,
         callback: (value: string | number) => usd.format(Number(value))
       },
       beginAtZero: true
@@ -127,7 +126,8 @@ const chartOptions = computed(() => ({
     intersect: false,
     mode: 'index' as const
   }
-}))
+  }
+})
 
 const periodLabel = computed(() => {
   const d = dates.value

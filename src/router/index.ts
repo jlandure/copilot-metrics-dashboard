@@ -15,6 +15,11 @@ const router = createRouter({
       component: () => import('@/views/UserDetailView.vue')
     },
     {
+      path: '/customization/:kind',
+      name: 'customization-detail',
+      component: () => import('@/views/CustomizationDetailView.vue')
+    },
+    {
       path: '/billing',
       name: 'billing-usage',
       component: () => import('@/views/BillingUsageView.vue')

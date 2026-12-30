@@ -7,6 +7,9 @@ import Aura from '@primevue/themes/aura'
 
 import App from './App.vue'
 import router from './router'
+import { initColorScheme } from './composables/useColorScheme'
+
+initColorScheme()
 
 // PrimeVue components
 import DataTable from 'primevue/datatable'

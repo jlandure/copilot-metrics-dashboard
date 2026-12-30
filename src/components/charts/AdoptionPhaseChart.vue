@@ -12,6 +12,9 @@ import {
 import type { TooltipItem } from 'chart.js'
 import { Bar } from 'vue-chartjs'
 import type { AdoptionPhaseMetrics } from '@/types/copilot'
+import { chartTooltipTheme, useChartTheme } from '@/composables/useChartTheme'
+
+const chartTheme = useChartTheme()
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
 
@@ -58,64 +61,61 @@ const chartData = computed(() => {
   }
 })
 
-const chartOptions = computed(() => ({
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: {
-      position: 'top' as const,
-      labels: {
-        color: '#8b949e',
-        font: { family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" },
-        usePointStyle: true,
-        padding: 16
-      }
-    },
-    tooltip: {
-      backgroundColor: '#161b22',
-      borderColor: '#30363d',
-      borderWidth: 1,
-      titleColor: '#e6edf3',
-      bodyColor: '#8b949e',
-      padding: 12,
-      cornerRadius: 8,
-      callbacks: {
-        label: (ctx: TooltipItem<'bar'>) => {
-          const value = ctx.parsed.y ?? 0
-          if (ctx.dataset.label === 'AI Credits') {
-            return `AI Credits: ${creditsFmt.format(value)}`
+const chartOptions = computed(() => {
+  const theme = chartTheme.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'top' as const,
+        labels: {
+          color: theme.muted,
+          font: { family: theme.fontFamily },
+          usePointStyle: true,
+          padding: 16
+        }
+      },
+      tooltip: {
+        ...chartTooltipTheme(theme),
+        callbacks: {
+          label: (ctx: TooltipItem<'bar'>) => {
+            const value = ctx.parsed.y ?? 0
+            if (ctx.dataset.label === 'AI Credits') {
+              return `AI Credits: ${creditsFmt.format(value)}`
+            }
+            return `Users: ${value}`
           }
-          return `Users: ${value}`
         }
       }
-    }
-  },
-  scales: {
-    x: {
-      grid: { color: 'rgba(48, 54, 61, 0.5)' },
-      ticks: { color: '#8b949e' }
     },
-    y: {
-      type: 'linear' as const,
-      position: 'left' as const,
-      grid: { color: 'rgba(48, 54, 61, 0.5)' },
-      ticks: { color: '#8b949e' },
-      beginAtZero: true,
-      title: { display: true, text: 'Users', color: '#8b949e' }
-    },
-    y1: {
-      type: 'linear' as const,
-      position: 'right' as const,
-      grid: { drawOnChartArea: false },
-      ticks: {
-        color: '#8b949e',
-        callback: (value: string | number) => creditsFmt.format(Number(value))
+    scales: {
+      x: {
+        grid: { color: theme.grid },
+        ticks: { color: theme.muted }
       },
-      beginAtZero: true,
-      title: { display: true, text: 'AI Credits', color: '#8b949e' }
+      y: {
+        type: 'linear' as const,
+        position: 'left' as const,
+        grid: { color: theme.grid },
+        ticks: { color: theme.muted },
+        beginAtZero: true,
+        title: { display: true, text: 'Users', color: theme.muted }
+      },
+      y1: {
+        type: 'linear' as const,
+        position: 'right' as const,
+        grid: { drawOnChartArea: false },
+        ticks: {
+          color: theme.muted,
+          callback: (value: string | number) => creditsFmt.format(Number(value))
+        },
+        beginAtZero: true,
+        title: { display: true, text: 'AI Credits', color: theme.muted }
+      }
     }
   }
-}))
+})
 </script>
 
 <template>

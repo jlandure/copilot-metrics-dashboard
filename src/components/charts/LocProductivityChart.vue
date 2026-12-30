@@ -14,6 +14,9 @@ import {
 import type { TooltipItem } from 'chart.js'
 import { Line } from 'vue-chartjs'
 import type { DailyMetrics } from '@/types/copilot'
+import { chartTooltipTheme, useChartTheme } from '@/composables/useChartTheme'
+
+const chartTheme = useChartTheme()
 
 ChartJS.register(
   CategoryScale,
@@ -81,27 +84,23 @@ const chartData = computed(() => ({
   ]
 }))
 
-const chartOptions = computed(() => ({
+const chartOptions = computed(() => {
+  const theme = chartTheme.value
+  return {
   responsive: true,
   maintainAspectRatio: false,
   plugins: {
     legend: {
       position: 'top' as const,
       labels: {
-        color: '#8b949e',
-        font: { family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" },
+        color: theme.muted,
+        font: { family: theme.fontFamily },
         usePointStyle: true,
         padding: 16
       }
     },
     tooltip: {
-      backgroundColor: '#161b22',
-      borderColor: '#30363d',
-      borderWidth: 1,
-      titleColor: '#e6edf3',
-      bodyColor: '#8b949e',
-      padding: 12,
-      cornerRadius: 8,
+      ...chartTooltipTheme(theme),
       callbacks: {
         label: (ctx: TooltipItem<'line'>) => {
           const value = ctx.parsed.y ?? 0
@@ -115,35 +114,36 @@ const chartOptions = computed(() => ({
   },
   scales: {
     x: {
-      grid: { color: 'rgba(48, 54, 61, 0.5)' },
-      ticks: { color: '#8b949e' }
+      grid: { color: theme.grid },
+      ticks: { color: theme.muted }
     },
     y: {
       type: 'linear' as const,
       position: 'left' as const,
-      grid: { color: 'rgba(48, 54, 61, 0.5)' },
-      ticks: { color: '#8b949e' },
+      grid: { color: theme.grid },
+      ticks: { color: theme.muted },
       beginAtZero: true,
-      title: { display: true, text: 'Lines of code', color: '#8b949e' }
+      title: { display: true, text: 'Lines of code', color: theme.muted }
     },
     y1: {
       type: 'linear' as const,
       position: 'right' as const,
       grid: { drawOnChartArea: false },
       ticks: {
-        color: '#8b949e',
+        color: theme.muted,
         callback: (value: string | number) => `${value}%`
       },
       min: 0,
       max: 100,
-      title: { display: true, text: 'Acceptance %', color: '#8b949e' }
+      title: { display: true, text: 'Acceptance %', color: theme.muted }
     }
   },
   interaction: {
     intersect: false,
     mode: 'index' as const
   }
-}))
+  }
+})
 </script>
 
 <template>

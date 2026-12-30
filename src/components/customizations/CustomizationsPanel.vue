@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue'
+import { RouterLink } from 'vue-router'
 import { isCopilotDefault } from '@/constants/copilotDefaults'
+import {
+  CUSTOMIZATION_KIND_LABEL,
+  CUSTOMIZATION_KIND_NOUN,
+  customizationDetailLocation
+} from '@/constants/customizations'
 import type { CustomizationCatalog, CustomizationEntry, CustomizationKind } from '@/types/copilot'
 
 const props = defineProps<{
@@ -18,21 +24,8 @@ const TAB_ORDER: CustomizationKind[] = [
   'slash_cmd'
 ]
 
-const KIND_LABEL: Record<CustomizationKind, string> = {
-  mcp: 'MCP servers',
-  skill: 'Skills',
-  custom_agent: 'Custom agents',
-  plugin: 'Plugins',
-  slash_cmd: 'Slash commands'
-}
-
-const KIND_NOUN: Record<CustomizationKind, readonly [string, string]> = {
-  mcp: ['MCP server', 'MCP servers'],
-  skill: ['skill', 'skills'],
-  custom_agent: ['custom agent', 'custom agents'],
-  plugin: ['plugin', 'plugins'],
-  slash_cmd: ['slash command', 'slash commands']
-}
+const KIND_LABEL = CUSTOMIZATION_KIND_LABEL
+const KIND_NOUN = CUSTOMIZATION_KIND_NOUN
 
 type RankBy = 'interactions' | 'reach'
 type SortKey = 'name' | 'interactions' | 'reach'
@@ -250,11 +243,12 @@ const heroCards = computed(() =>
         <h2 :id="`${baseId}-title`" class="section-title">Skills &amp; MCP</h2>
         <p class="section-subtitle">
           <template v-if="scope === 'organization'">
-            Named skills and MCP servers in this export. Custom agents, plugins, and slash
-            commands are in the list below.
+            Named skills and MCP servers in this export. Open a name to see the users and
+            their usage. Custom agents, plugins, and slash commands are in the list below.
           </template>
           <template v-else>
             Skills, MCP servers, agents, plugins, and slash commands used by this person.
+            Open a name to see every user of that item.
           </template>
         </p>
       </div>
@@ -319,7 +313,13 @@ const heroCards = computed(() =>
               <div class="top-body">
                 <div class="top-row">
                   <span class="top-name-label">
-                    <span class="top-name" :title="entry.name">{{ entry.name }}</span>
+                    <RouterLink
+                      class="top-name entry-link"
+                      :title="entry.name"
+                      :to="customizationDetailLocation(card.kind, entry.name)"
+                    >
+                      {{ entry.name }}
+                    </RouterLink>
                     <span v-if="isCopilotDefault(card.kind, entry)" class="default-tag">By default</span>
                   </span>
                   <span class="top-value">{{ formatNumber(metricValue(entry, rankBy)) }}</span>
@@ -427,7 +427,13 @@ const heroCards = computed(() =>
               <tbody>
                 <tr v-for="entry in filteredEntries" :key="entry.name" :class="{ 'is-bucket': entry.bucket }">
                   <th scope="row">
-                    <span class="entry-name" :title="entry.name">{{ entry.name }}</span>
+                    <RouterLink
+                      class="entry-name entry-link"
+                      :title="entry.name"
+                      :to="customizationDetailLocation(activeCatalog.kind, entry.name)"
+                    >
+                      {{ entry.name }}
+                    </RouterLink>
                     <span v-if="entry.bucket" class="bucket-tag">Grouped</span>
                     <span v-else-if="isCopilotDefault(activeCatalog.kind, entry)" class="default-tag">By default</span>
                   </th>
@@ -562,6 +568,11 @@ const heroCards = computed(() =>
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.top-name.entry-link {
+  display: inline-block;
+  max-width: 100%;
 }
 
 .top-name-label {
@@ -827,8 +838,23 @@ td {
   font-size: 0.8125rem;
 }
 
-.is-bucket .entry-name {
-  color: var(--color-text-secondary);
+.entry-link {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.entry-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.entry-link:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.is-bucket .entry-link {
+  color: var(--color-link);
 }
 
 .bucket-tag,

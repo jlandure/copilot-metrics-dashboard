@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 </script>
 
 <template>
@@ -21,6 +22,7 @@ import { RouterLink, RouterView } from 'vue-router'
         <RouterLink to="/billing" class="header-nav-link" active-class="active">
           Billing usage
         </RouterLink>
+        <ThemeToggle />
         <a
           href="https://github.com"
           target="_blank"

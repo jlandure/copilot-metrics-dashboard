@@ -3,6 +3,9 @@ import { computed } from 'vue'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js'
 import { Doughnut } from 'vue-chartjs'
 import type { FeatureMetrics } from '@/types/copilot'
+import { chartTooltipTheme, useChartTheme } from '@/composables/useChartTheme'
+
+const chartTheme = useChartTheme()
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -24,42 +27,37 @@ const chartData = computed(() => ({
     {
       data: props.featureMetrics.map((f) => f.code_generated),
       backgroundColor: chartColors.slice(0, props.featureMetrics.length),
-      borderColor: '#161b22',
+      borderColor: chartTheme.value.surface,
       borderWidth: 3,
       hoverOffset: 8
     }
   ]
 }))
 
-const chartOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  cutout: '60%',
-  plugins: {
-    legend: {
-      position: 'right' as const,
-      labels: {
-        color: '#8b949e',
-        font: {
-          family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-          size: 12
-        },
-        usePointStyle: true,
-        pointStyle: 'circle' as const,
-        padding: 16
-      }
-    },
-    tooltip: {
-      backgroundColor: '#161b22',
-      borderColor: '#30363d',
-      borderWidth: 1,
-      titleColor: '#e6edf3',
-      bodyColor: '#8b949e',
-      padding: 12,
-      cornerRadius: 8
+const chartOptions = computed(() => {
+  const theme = chartTheme.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '60%',
+    plugins: {
+      legend: {
+        position: 'right' as const,
+        labels: {
+          color: theme.muted,
+          font: {
+            family: theme.fontFamily,
+            size: 12
+          },
+          usePointStyle: true,
+          pointStyle: 'circle' as const,
+          padding: 16
+        }
+      },
+      tooltip: chartTooltipTheme(theme)
     }
   }
-}
+})
 </script>
 
 <template>

@@ -13,6 +13,9 @@ import {
 } from 'chart.js'
 import { Line } from 'vue-chartjs'
 import type { DailyMetrics } from '@/types/copilot'
+import { chartTooltipTheme, useChartTheme } from '@/composables/useChartTheme'
+
+const chartTheme = useChartTheme()
 
 ChartJS.register(
   CategoryScale,
@@ -158,6 +161,7 @@ const chartData = computed(() => {
 
 const chartOptions = computed(() => {
   const dualAxis = resolvedMode.value === 'credits'
+  const theme = chartTheme.value
   return {
     responsive: true,
     maintainAspectRatio: false,
@@ -165,35 +169,27 @@ const chartOptions = computed(() => {
       legend: {
         position: 'top' as const,
         labels: {
-          color: '#8b949e',
-          font: { family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" },
+          color: theme.muted,
+          font: { family: theme.fontFamily },
           usePointStyle: true,
           padding: 20
         }
       },
-      tooltip: {
-        backgroundColor: '#161b22',
-        borderColor: '#30363d',
-        borderWidth: 1,
-        titleColor: '#e6edf3',
-        bodyColor: '#8b949e',
-        padding: 12,
-        cornerRadius: 8
-      }
+      tooltip: chartTooltipTheme(theme)
     },
     scales: {
       x: {
-        grid: { color: 'rgba(48, 54, 61, 0.5)' },
-        ticks: { color: '#8b949e' }
+        grid: { color: theme.grid },
+        ticks: { color: theme.muted }
       },
       y: {
         type: 'linear' as const,
         position: 'left' as const,
-        grid: { color: 'rgba(48, 54, 61, 0.5)' },
-        ticks: { color: '#8b949e' },
+        grid: { color: theme.grid },
+        ticks: { color: theme.muted },
         beginAtZero: true,
         title: dualAxis
-          ? { display: true, text: 'AI Credits', color: '#8b949e' }
+          ? { display: true, text: 'AI Credits', color: theme.muted }
           : undefined
       },
       ...(dualAxis
@@ -202,9 +198,9 @@ const chartOptions = computed(() => {
               type: 'linear' as const,
               position: 'right' as const,
               grid: { drawOnChartArea: false },
-              ticks: { color: '#8b949e' },
+              ticks: { color: theme.muted },
               beginAtZero: true,
-              title: { display: true, text: 'Interactions', color: '#8b949e' }
+              title: { display: true, text: 'Interactions', color: theme.muted }
             }
           }
         : {})

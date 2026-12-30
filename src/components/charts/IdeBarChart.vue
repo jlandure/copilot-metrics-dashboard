@@ -11,6 +11,9 @@ import {
 } from 'chart.js'
 import { Bar } from 'vue-chartjs'
 import type { IdeMetrics } from '@/types/copilot'
+import { chartTooltipTheme, useChartTheme } from '@/composables/useChartTheme'
+
+const chartTheme = useChartTheme()
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
 
@@ -38,41 +41,36 @@ const chartData = computed(() => ({
   ]
 }))
 
-const chartOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: {
-      position: 'top' as const,
-      labels: {
-        color: '#8b949e',
-        font: { family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" },
-        usePointStyle: true,
-        padding: 20
+const chartOptions = computed(() => {
+  const theme = chartTheme.value
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'top' as const,
+        labels: {
+          color: theme.muted,
+          font: { family: theme.fontFamily },
+          usePointStyle: true,
+          padding: 20
+        }
+      },
+      tooltip: chartTooltipTheme(theme)
+    },
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: { color: theme.muted }
+      },
+      y: {
+        grid: { color: theme.grid },
+        ticks: { color: theme.muted },
+        beginAtZero: true
       }
-    },
-    tooltip: {
-      backgroundColor: '#161b22',
-      borderColor: '#30363d',
-      borderWidth: 1,
-      titleColor: '#e6edf3',
-      bodyColor: '#8b949e',
-      padding: 12,
-      cornerRadius: 8
-    }
-  },
-  scales: {
-    x: {
-      grid: { display: false },
-      ticks: { color: '#8b949e' }
-    },
-    y: {
-      grid: { color: 'rgba(48, 54, 61, 0.5)' },
-      ticks: { color: '#8b949e' },
-      beginAtZero: true
     }
   }
-}
+})
 </script>
 
 <template>

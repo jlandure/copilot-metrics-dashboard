@@ -9,8 +9,10 @@ import type {
   GlobalStats,
   AdoptionPhaseMetrics,
   CustomizationCatalog,
+  CustomizationDetail,
   CustomizationEntry,
-  CustomizationKind
+  CustomizationKind,
+  CustomizationUserUsage
 } from '@/types/copilot'
 
 const STORAGE_KEY = 'copilot-metrics-data'
@@ -479,6 +481,11 @@ export function useCopilotMetrics() {
 
   const customization = computed(() => aggregateCustomizations(metrics.value))
 
+  const getCustomizationDetail = (
+    kind: CustomizationKind,
+    name: string
+  ): CustomizationDetail | null => buildCustomizationDetail(metrics.value, kind, name)
+
   return {
     metrics,
     loading,
@@ -496,7 +503,8 @@ export function useCopilotMetrics() {
     globalStats,
     getUserMetrics,
     customizationCatalogs: computed(() => customization.value.org),
-    customizationByUser: computed(() => customization.value.byUser)
+    customizationByUser: computed(() => customization.value.byUser),
+    getCustomizationDetail
   }
 }
 
@@ -671,6 +679,88 @@ function aggregateCustomizations(rows: CopilotMetric[]): {
   }
 
   return { org, byUser }
+}
+
+function buildCustomizationDetail(
+  rows: CopilotMetric[],
+  kind: CustomizationKind,
+  name: string
+): CustomizationDetail | null {
+  const users = new Map<
+    string,
+    { interactions: number; days: Map<string, number> }
+  >()
+  const daily = new Map<string, { interactions: number; users: Set<string> }>()
+  let interactions = 0
+
+  for (const metric of rows) {
+    for (const item of readNamedItems(metric, kind)) {
+      if (item.name !== name) continue
+
+      interactions += item.interactions
+
+      let user = users.get(metric.user_login)
+      if (!user) {
+        user = { interactions: 0, days: new Map() }
+        users.set(metric.user_login, user)
+      }
+      user.interactions += item.interactions
+      user.days.set(metric.day, (user.days.get(metric.day) ?? 0) + item.interactions)
+
+      let day = daily.get(metric.day)
+      if (!day) {
+        day = { interactions: 0, users: new Set() }
+        daily.set(metric.day, day)
+      }
+      day.interactions += item.interactions
+      day.users.add(metric.user_login)
+    }
+  }
+
+  if (users.size === 0) return null
+
+  const userUsage: CustomizationUserUsage[] = Array.from(users.entries())
+    .map(([user_login, acc]) => {
+      const days = Array.from(acc.days.entries())
+        .map(([day, count]) => ({ day, interactions: count }))
+        .sort((a, b) => a.day.localeCompare(b.day))
+      return {
+        user_login,
+        interactions: acc.interactions,
+        activeDays: days.length,
+        firstActiveDay: days[0]?.day ?? '',
+        lastActiveDay: days[days.length - 1]?.day ?? '',
+        share: interactions > 0 ? (acc.interactions / interactions) * 100 : 0,
+        daily: days
+      }
+    })
+    .sort(
+      (a, b) =>
+        b.interactions - a.interactions ||
+        b.activeDays - a.activeDays ||
+        a.user_login.localeCompare(b.user_login)
+    )
+
+  const dailyUsage = Array.from(daily.entries())
+    .map(([day, acc]) => ({
+      day,
+      interactions: acc.interactions,
+      users: acc.users.size
+    }))
+    .sort((a, b) => a.day.localeCompare(b.day))
+
+  return {
+    kind,
+    name,
+    bucket: BUCKET_NAMES.has(name.trim().toLowerCase()),
+    interactions,
+    users: users.size,
+    activeDays: dailyUsage.length,
+    firstActiveDay: dailyUsage[0]?.day ?? '',
+    lastActiveDay: dailyUsage[dailyUsage.length - 1]?.day ?? '',
+    userUsage,
+    daily: dailyUsage
+  }
 }
 
 function formatIdeName(ide: string): string {

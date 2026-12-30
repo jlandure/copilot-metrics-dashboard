@@ -34,12 +34,17 @@ copilot-metrics-dashboard/
 │   │   │   ├── LanguageBarChart.vue
 │   │   │   ├── LocProductivityChart.vue   # LOC suggested vs added + acceptance %
 │   │   │   └── UsageLineChart.vue         # modes: users | interactions | credits | loc
+│   │   ├── customizations/
+│   │   │   └── CustomizationsPanel.vue  # Skills, MCP, agents, plugins, slash commands
 │   │   ├── FileUpload.vue
 │   │   ├── StatsCards.vue
+│   │   ├── ThemeToggle.vue              # Header light/dark scheme toggle
 │   │   └── UsersTable.vue
 │   ├── composables/                       # Reusable hooks (useXxx)
 │   │   ├── useAiCreditsEstimate.ts        # Official ai_credits_used + fallback estimate
 │   │   ├── useChartData.ts
+│   │   ├── useChartTheme.ts               # Chart.js colors from the active scheme
+│   │   ├── useColorScheme.ts              # System / light / dark preference
 │   │   ├── useCopilotMetrics.ts           # NDJSON parse + daily/user/adoption aggregations
 │   │   └── useGithubBilling.ts            # Live GitHub Billing API client
 │   ├── constants/
@@ -50,6 +55,7 @@ copilot-metrics-dashboard/
 │   │   └── premium.ts                    # Model registry types
 │   ├── views/                             # Pages/Views
 │   │   ├── BillingUsageView.vue           # /billing
+│   │   ├── CustomizationDetailView.vue    # /customization/:kind?name=
 │   │   ├── DashboardView.vue              # /
 │   │   └── UserDetailView.vue             # /user/:userLogin
 │   └── router/                            # Router configuration
@@ -96,7 +102,7 @@ locale override is requested.
 - Use `<style scoped>` to isolate styles
 - CSS variables defined in `src/assets/main.css`
 - Prefix classes with component name or use BEM
-- Dark theme by default with GitHub palette
+- GitHub palette with light and dark schemes (`color-scheme`, system default)
 
 ### Naming
 
@@ -253,7 +259,7 @@ npm run deploy
 ### Accessibility
 
 - Add `aria-label` on interactive elements
-- Ensure sufficient contrast (dark theme)
+- Ensure sufficient contrast in both light and dark schemes
 - Test keyboard navigation
 
 ### Security
